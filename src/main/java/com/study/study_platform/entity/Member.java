@@ -21,6 +21,7 @@ public class Member implements UserDetails {//UserDetails 인터페이스 구현
     private String id;
     private String username;
     private String password;
+    private Integer age;
 
     @Enumerated(EnumType.STRING)
     private Role role;
@@ -30,10 +31,11 @@ public class Member implements UserDetails {//UserDetails 인터페이스 구현
         ROLE_ADMIN
     }
 
-    public Member(String id, String username, String password, Role role) {
+    public Member(String id, String username, String password, Integer age, Role role) {
         this.id = id;
         this.username = username;
         this.password = password;
+        this.age = age;
         this.role = role;
     }
 

@@ -11,5 +11,6 @@ import lombok.Setter;
 public class SignUpResponseDto {
     private String id;
     private String username;
+    private Integer age;
     private Member.Role role;
 }

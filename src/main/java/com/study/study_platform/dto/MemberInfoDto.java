@@ -9,6 +9,7 @@ import lombok.Getter;
 public class MemberInfoDto {
     private String id;
     private String username; // 표시용 이름
+    private Integer age;
     private Member.Role role;
 }
 
