@@ -27,15 +27,16 @@ public class MemberService implements UserDetailsService {
         String id  = signupRequestDto.getId();
         String username = signupRequestDto.getUsername();
         String password = passwordEncoder.encode(signupRequestDto.getPassword()); // 비밀번호 암호화
+        Integer age = signupRequestDto.getAge();
 
         if (memberRepository.existsById(id)) {
             throw new DuplicateIdException("이미 사용 중인 ID입니다.");
         }
 
-        Member member = new Member(id, username, password, Member.Role.ROLE_USER);
+        Member member = new Member(id, username, password, age, Member.Role.ROLE_USER);
         memberRepository.save(member);
 
-        return new SignUpResponseDto(member.getId(), member.getUsername(), member.getRole());
+        return new SignUpResponseDto(member.getId(), member.getDisplayUsername(), member.getAge(), member.getRole());
     }
 
     @Override
@@ -46,6 +47,6 @@ public class MemberService implements UserDetailsService {
     public MemberInfoDto getMemberInfo(String id) {
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException("사용자를 찾을 수 없습니다."));
-        return new MemberInfoDto(member.getId(), member.getUsername(), member.getRole());
+        return new MemberInfoDto(member.getId(), member.getDisplayUsername(), member.getAge(), member.getRole());
     }
 }
