@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/member")
 @RequiredArgsConstructor
 public class MemberController {
-
+//test
     private final MemberService memberService;
     private final RedisService redisService;
 
